@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى مريم 🌹</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #000;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            direction: rtl;
+        }
+
+        /* ══════════════════════════════════════ */
+        /*            شاشة البداية               */
+        /* ══════════════════════════════════════ */
+        .start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1s;
+        }
+
+        .start-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .warning-text {
+            color: #ff6b6b;
+            font-size: 28px;
+            text-align: center;
+            z-index: 10;
+            animation: pulse 1.5s infinite;
+            line-height: 1.5;
+        }
+
+        .warning-text span {
+            color: #ffd93d;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .verifying {
+            color: #74b9ff;
+            font-size: 18px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* ══════════════════════════════════════ */
+        /*           شريط التحميل               */
+        /* ══════════════════════════════════════ */
+        .loading-container {
+            width: 80%;
+            max-width: 400px;
+            margin-top: 40px;
+            display: none;
+        }
+
+        .loading-bar {
+            width: 100%;
+            height: 20px;
+            background: #222;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #444;
+        }
+
+        .loading-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77);
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+
+        .loading-percent {
+            color: #fff;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        /* ══════════════════════════════════════ */
+        /*          النتيجة النهائية             */
+        /* ══════════════════════════════════════ */
+        .result-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 90;
+        }
+
+        .result-text {
+            color: #00ff88;
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .result-name {
+            color: #fff;
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff6b6b;
+            animation: glow 2s infinite;
+            text-align: center;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px #ff6b6b; }
+            50% { text-shadow: 0 0 40px #ff6b6b, 0 0 60px #ffd93d; }
+        }
+
+        /* ══════════════════════════════════════ */
+        /*        شاشة الرسالة الرئيسية          */
+        /* ══════════════════════════════════════ */
+        .message-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 80;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .message-container {
+            text-align: center;
+            color: #fff;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .message-line {
+            font-size: 24px;
+            margin: 15px 0;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* تأخير ظهور كل سطر */
+        .message-line:nth-child(1) { animation-delay: 0.5s; }
+        .message-line:nth-child(2) { animation-delay: 1.5s; }
+        .message-line:nth-child(3) { animation-delay: 2.5s; }
+        .message-line:nth-child(4) { animation-delay: 3.5s; }
+        .message-line:nth-child(5) { animation-delay: 4.5s; }
+        .message-line:nth-child(6) { animation-delay: 5.5s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .big-heart {
+            font-size: 80px;
+            animation: heartbeat 1.5s infinite;
+            margin: 20px 0;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .rose-icon {
+            font-size: 60px;
+            margin: 10px;
+            display: inline-block;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* ══════════════════════════════════════ */
+        /*           القلوب المتحركة             */
+        /* ══════════════════════════════════════ */
+        .hearts-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 5;
+            display: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: floatUp 6s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ══════════════════════════════════════ */
+        /*        باقة الورد الكبيرة             */
+        /* ══════════════════════════════════════ */
+        .rose-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+            z-index: 60;
+        }
+
+        .rose {
+            position: relative;
+            width: 200px;
+            height: 300px;
+        }
+
+        .petal {
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            border-radius: 50% 50% 50% 50%;
+            transform-origin: bottom center;
+            opacity: 0;
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.5);
+        }
+
+        .petal:nth-child(1) { left: 60px; bottom: 100px; transform: rotate(0deg); }
+        .petal:nth-child(2) { left: 30px; bottom: 100px; transform: rotate(-30deg); }
+        .petal:nth-child(3) { left: 90px; bottom: 100px; transform: rotate(30deg); }
+        .petal:nth-child(4) { left: 15px; bottom: 100px; transform: rotate(-60deg); }
+        .petal:nth-child(5) { left: 105px; bottom: 100px; transform: rotate(60deg); }
+        .petal:nth-child(6) { left: 5px; bottom: 100px; transform: rotate(-80deg); }
+        .petal:nth-child(7) { left: 115px; bottom: 100px; transform: rotate(80deg); }
+
+        .petal-center {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ffd93d, #ff6b6b);
+            border-radius: 50%;
+            left: 70px;
+            bottom: 130px;
+            opacity: 0;
+            box-shadow: 0 0 30px #ffd93d;
+        }
+
+        .stem {
+            position: absolute;
+            width: 8px;
+            height: 150px;
+            background: linear-gradient(to bottom, #6bcb77, #2d5a27);
+            left: 96px;
+            bottom: 0;
+            border-radius: 4px;
+            opacity: 0;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            background: #6bcb77;
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .leaf:nth-child(9) { left: 70px; bottom: 80px; transform: rotate(-30deg); }
+        .leaf:nth-child(10) { left: 110px; bottom: 60px; transform: rotate(30deg); }
+
+        .petal.open, .petal-center.open, .stem.open, .leaf.open {
+            opacity: 1;
+            animation: bloom 1.5s ease-out forwards;
+        }
+
+        @keyframes bloom {
+            0% { transform: scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ══════════════════════════════════════ */
+        /*          تأثيرات إضافية               */
+        /* ══════════════════════════════════════ */
+        .shake-all {
+            animation: shake 0.5s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* للموبايل */
+        @media (max-width: 600px) {
+            .message-line {
+                font-size: 20px;
+                line-height: 1.6;
+                margin: 10px 0;
+            }
+            .warning-text {
+                font-size: 22px;
+            }
+            .result-name {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة البداية -->
+    <div class="start-screen" id="startScreen">
+        <div class="stars" id="stars"></div>
+        <div class="warning-text">
+            ⚠️ تحذير أمني ⚠️<br>
+            <span>تم اكتشاف جمال مفرط!</span>
+        </div>
+        <div class="verifying" id="verifying">جاري التحقق...</div>
+        
+        <div class="loading-container" id="loadingContainer">
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <div class="loading-percent" id="loadingPercent">0%</div>
+        </div>
+    </div>
+
+    <!-- شاشة النتيجة -->
+    <div class="result-screen" id="resultScreen">
+        <div class="result-text">✨ الهوية مؤكدة ✨</div>
+        <div class="result-name">مريم 💎</div>
+        <div style="color: #fff; margin-top: 20px; font-size: 20px;">جاري فتح الرسالة...</div>
+    </div>
+
+    <!-- حاوية القلوب -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- باقة الورد -->
+    <div class="rose-container" id="roseContainer">
+        <div class="rose">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal-center"></div>
+            <div class="stem"></div>
+            <div class="leaf"></div>
+            <div class="leaf"></div>
+        </div>
+    </div>
+
+    <!-- شاشة الرسالة الرئيسية (الجزء الناقص!) -->
+    <div class="message-screen" id="messageScreen">
+        <div class="message-container">
+            <div class="message-line">إلى مريم... 💋</div>
+            <div class="message-line">وردة في هذه اللحظة</div>
+            <div class="message-line">🌹 وردة مني لكِ</div>
+            <div class="message-line">ابتسامةٍ لكِ...</div>
+            <div class="message-line">لم أصنعها لأطلب شيئاً</div>
+            <div class="message-line">بل لأقول لكِ: أنتِ الأجمل <span class="big-heart">❤️</span></div>
+            
+            <div style="margin-top: 30px;">
+                <span class="rose-icon">🌹</span>
+                <span class="rose-icon">🌹</span>
+                <span class="rose-icon">🌹</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // إنشاء النجوم
+        function createStars() {
+            const stars = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                stars.appendChild(star);
+            }
+        }
+
+        // تشغيل الصوت (محاكاة)
+        function playSound(type) {
+            console.log('Playing sound:', type);
+        }
+
+        // بدء التسلسل
+        function startSequence() {
+            document.getElementById('loadingContainer').style.display = 'block';
+            
+            let progress = 0;
+            const loadingProgress = document.getElementById('loadingProgress');
+            const loadingPercent = document.getElementById('loadingPercent');
+            const verifying = document.getElementById('verifying');
+
+            const interval = setInterval(() => {
+                progress += Math.random() * 5;
+                if (progress > 100) progress = 100;
+                
+                loadingProgress.style.width = progress + '%';
+                loadingPercent.textContent = Math.floor(progress) + '%';
+                
+                if (progress < 30) verifying.textContent = 'جاري تحليل الجمال... 💫';
+                else if (progress < 60) verifying.textContent = 'جاري قياس الابتسامة... 😊';
+                else if (progress < 90) verifying.textContent = 'جاري تأكيد الهوية... 🔐';
+                else verifying.textContent = 'اكتمل التحليل! ✨';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(showResult, 500);
+                }
+            }, 100);
+        }
+
+        function showResult() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultScreen').style.display = 'flex';
+            playSound('success');
+            
+            setTimeout(() => {
+                document.getElementById('resultScreen').style.display = 'none';
+                showMessage();
+            }, 3000);
+        }
+
+        function showMessage() {
+            document.getElementById('messageScreen').style.display = 'flex';
+            document.getElementById('heartsContainer').style.display = 'block';
+            document.getElementById('roseContainer').style.display = 'block';
+            
+            // فتح الوردة
+            setTimeout(() => {
+                document.querySelectorAll('.petal, .petal-center, .stem, .leaf').forEach(el => {
+                    el.classList.add('open');
+                });
+            }, 500);
+            
+            // إنشاء قلوب
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createHeart, i * 200);
+            }
+        }
+
+        function createHeart() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = ['❤️', '💖', '💕', '💗', '🌹'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            container.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        // البدء
+        createStars();
+        setTimeout(startSequence, 2000);
+    </script>
+</body>
+</html>
